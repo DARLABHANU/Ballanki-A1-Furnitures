@@ -41,8 +41,10 @@ export default function Footer() {
   };
 
   return (
-    <footer className="hidden md:block bg-white text-slate-800 border-t border-slate-200">
+    <footer className=" bg-white text-slate-800 border-t border-slate-200">
 
+      <div className="flex items-center justify-between gap-3 px-4 py-5 pb-24 text-xs md:hidden"><span>Business information</span><Link href="/business-certificates" className="font-semibold text-[#214f40] underline">Business Registration</Link></div>
+      <div className="hidden md:block">
       <div className="mx-auto max-w-7xl px-4 pt-6 text-sm"><Link href="/furniture-vizag" className="font-semibold underline underline-offset-4">Furniture in Vizag &amp; Anakapalle</Link></div>
       {/* ── 1. Trust Badges Banner ── */}
       <div className="bg-white border-b border-slate-200 py-8 px-4 lg:px-8">
@@ -126,6 +128,7 @@ export default function Footer() {
               <li><Link href="/shipping-policy" className="hover:text-slate-900 transition-colors">Shipping &amp; Delivery Policy</Link></li>
               <li><Link href="/refund-policy" className="hover:text-slate-900 transition-colors">Return &amp; Refund Policy</Link></li>
               <li><Link href="/terms" className="hover:text-slate-900 transition-colors">Terms of Service</Link></li>
+              <li><Link href="/business-certificates" className="hover:text-slate-900 transition-colors">Business Registration</Link></li>
               <li><Link href="/privacy" className="hover:text-slate-900 transition-colors">Privacy Policy</Link></li>
             </ul>
           </div>
@@ -144,6 +147,7 @@ export default function Footer() {
           <p>{brand.footerText||`© ${new Date().getFullYear()} ${brand.siteName}. All rights reserved.`}</p>
           <p>Handcrafted Masterpieces for Modern Homes.</p>
         </div>
+      </div>
       </div>
     </footer>
   );
