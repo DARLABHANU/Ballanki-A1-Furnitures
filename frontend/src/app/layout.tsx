@@ -13,6 +13,7 @@ import SessionGate from "@/components/SessionGate";
 import DeliveryLocationInitializer from "@/components/customer/DeliveryLocationInitializer";
 import AppInstallPrompt from "@/components/AppInstallPrompt";
 import BottomNav from "@/components/layout/BottomNav";
+import { Analytics } from '@vercel/analytics/next';
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -144,6 +145,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {!MAINTENANCE_MODE && <DeliveryLocationInitializer />}
         <BottomNav />
         {!MAINTENANCE_MODE && <AppInstallPrompt />}
+        <Analytics />
         </BrowserPushProvider></GoogleAuthProvider>
       </body>
     </html>
