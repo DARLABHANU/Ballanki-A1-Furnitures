@@ -166,9 +166,36 @@ export interface OrderItem {
   total_price: number;
 }
 
+export interface DeliveryDiscountTier {
+  min_subtotal: number;
+  percent_off: number;
+}
+
+export interface DeliveryPricing {
+  amount: number;
+  original_amount?: number;
+  discount_percent?: number;
+  discount_threshold?: number | null;
+  discount_amount?: number;
+  distance_km?: number | null;
+  distance_source?: "osrm_road" | "haversine_fallback" | "same_pincode" | "manual" | "none";
+  distance_charge?: number;
+  per_km_fee?: number;
+  base_fee?: number;
+  per_item_fee?: number;
+  free_above?: number;
+  delivery_discounts?: DeliveryDiscountTier[];
+  requires_address?: boolean;
+  origin_label?: string | null;
+  origin_pincode?: string | null;
+  zone?: string;
+  pincode?: string | null;
+}
+
 export interface Order {
   customer?: Pick<User,"id"|"full_name"|"email">;
   shipping_address?: Partial<Address>;
+  delivery_pricing?: DeliveryPricing;
   id: string | number;
   order_number: string;
   subtotal: number;

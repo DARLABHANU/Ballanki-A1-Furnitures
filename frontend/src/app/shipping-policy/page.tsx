@@ -19,14 +19,15 @@ export default function ShippingPolicyPage() {
 
           <div className="space-y-8 text-xs md:text-sm text-[#666666] leading-relaxed">
             <section className="space-y-2">
-              <h2 className="font-cormorant text-xl font-bold text-[#1A1A1A]">1. Pan-India Complimentary Secure Transit</h2>
+              <h2 className="font-cormorant text-xl font-bold text-[#1A1A1A]">1. Distance-Based Delivery Charges</h2>
               <p>
-                At Ballanki A1 Furnitures, we understand the precious nature of the treasures you acquire. We are pleased to provide:
+                At Ballanki A1 Furnitures, delivery charges are calculated transparently based on the one-way road distance from our store to your delivery PIN code:
               </p>
               <ul className="list-disc pl-5 space-y-1">
-                <li><strong>Free Shipping</strong>: Complimentary delivery on all prepaid orders exceeding ₹1,999 across India.</li>
-                <li><strong>Standard Rates</strong>: Flat fee of ₹150 applies to orders below ₹1,999 to cover high-grade protective packaging and certified dispatch costs.</li>
-                <li><strong>Transit Insurance</strong>: Every package is fully insured from our vault to your door. You bear zero risk during transit.</li>
+                <li><strong>Standard Rate</strong>: ₹70 per km (one-way road distance, rounded to 2 decimal places).</li>
+                <li><strong>10% Off Delivery Charges</strong>: On selected cart values above ₹1,00,000 (up to ₹1,50,000), you receive 10% off the <em>delivery charge only</em> (not product prices).</li>
+                <li><strong>25% Off Delivery Charges</strong>: On selected cart values above ₹1,50,000, you receive 25% off the <em>delivery charge only</em> (not product prices).</li>
+                <li><strong>Transit Insurance</strong>: Every shipment is carefully protected and insured from our workshop to your doorstep.</li>
               </ul>
             </section>
 

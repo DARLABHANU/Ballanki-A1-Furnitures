@@ -52,6 +52,7 @@ for(const key of ['settings','website-settings']){
 router.post('/branding/image',wrap(async(req,res)=>res.status(201).json(await require('../lib/cloudinary').uploadProductImage(req.body.base64,'ballanki/branding'))));
 router.get('/delivery-policy',wrap(async(req,res)=>res.json(await require('../lib/deliveryPricing').policy())));
 router.put('/delivery-policy',wrap(async(req,res)=>{const value=require('../lib/deliveryPricing').validate(req.body);await Setting.findOneAndUpdate({key:'delivery-policy'},{$set:{value}},{upsert:true});res.json(value);}));
+router.post('/delivery-policy/geocode',wrap(async(req,res)=>res.json(await require('../lib/distance').geocodeDestination({pincode:req.body?.pincode,city:req.body?.city,state:req.body?.state}))));
 router.get('/payment-readiness',wrap(async(req,res)=>res.json(require('../lib/razorpay').readiness())));
 router.get('/return-requests',wrap(async(req,res)=>res.json(await require('../lib/returns').list(req.query))));
 router.patch('/return-requests/:id/approval',wrap(async(req,res)=>res.json(await require('../lib/returns').decide(id(req.params.id),req.user._id,req.body))));

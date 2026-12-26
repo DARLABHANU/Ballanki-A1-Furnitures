@@ -49,10 +49,15 @@ export default function CartPage() {
 
   const totalAdvanceDepositRequired = itemsList.reduce((n,i)=>n+(i.advance_amount ?? Math.max(0,i.quantity-i.product.stock_quantity)*i.product.price*0.2),0);
   const readySubtotal = itemsList.reduce((n,i)=>n+(i.ready_stock_quantity ?? Math.min(i.quantity,i.product.stock_quantity))*i.product.price,0);
-  const deliveryCharges = deliveryQuote?.shipping_amount??0;
-  const finalTotalAmount = Math.max(0, rawSubtotal-couponDiscount+deliveryCharges);
-  const dueToday = Math.min(finalTotalAmount,readySubtotal+totalAdvanceDepositRequired+deliveryCharges);
-  const balanceRemaining = Math.round((finalTotalAmount-dueToday)*100)/100;
+  const dp = deliveryQuote?.delivery_pricing;
+  const requiresAddress = !deliveryQuote || Boolean(dp?.requires_address);
+  const deliveryCharges = requiresAddress ? 0 : (deliveryQuote?.shipping_amount ?? 0);
+  const deliveryOriginal = dp?.original_amount ?? deliveryCharges;
+  const deliveryDiscountPercent = dp?.discount_percent ?? 0;
+  const deliveryDiscountAmount = dp?.discount_amount ?? 0;
+  const finalTotalAmount = Math.max(0, rawSubtotal - couponDiscount + deliveryCharges);
+  const dueToday = Math.min(finalTotalAmount, readySubtotal + totalAdvanceDepositRequired + deliveryCharges);
+  const balanceRemaining = Math.round((finalTotalAmount - dueToday) * 100) / 100;
 
   const handleRemoveItem = (product_id: string | number) => {
     const cartItemId = itemsList.find(i => i.product_id === product_id)?.id;
@@ -244,10 +249,48 @@ export default function CartPage() {
                     <span className="font-bold">- {formatPrice(couponDiscount)}</span>
                   </div>
                 )}
-                {!deliveryQuote&&<p className="text-xs text-slate-500">Amounts below exclude delivery until an address is selected at checkout.</p>}<div className="flex justify-between">
-                  <span>Delivery</span>
-                  <span className="font-bold text-wood-900">{deliveryQuote?(deliveryCharges===0?"Free":formatPrice(deliveryCharges)):"Calculated at checkout"}</span>
-                </div>
+                {requiresAddress ? (
+                  <>
+                    <div className="flex justify-between">
+                      <span>Delivery (₹{dp?.per_km_fee ?? 70}/km)</span>
+                      <span className="font-bold text-wood-900">Calculated at checkout</span>
+                    </div>
+                    <p className="text-[11px] text-slate-500">
+                      Amounts below exclude delivery until an address is selected. Delivery discount applies to delivery charges only (not products): 10% off delivery above ₹1,00,000, 25% off delivery above ₹1,50,000.
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <div className="flex justify-between gap-2">
+                      <span>
+                        Delivery
+                        {dp?.distance_km !== null && dp?.distance_km !== undefined && (dp?.per_km_fee ?? 0) > 0
+                          ? ` (${dp.distance_km} km × ₹${dp.per_km_fee}/km)`
+                          : ""}
+                      </span>
+                      <span className="font-bold text-wood-900 shrink-0">
+                        {deliveryOriginal === 0 ? "Free" : formatPrice(deliveryOriginal)}
+                      </span>
+                    </div>
+                    {deliveryDiscountPercent > 0 && (
+                      <>
+                        <div className="flex justify-between gap-2 text-green-700">
+                          <span>Delivery Discount ({deliveryDiscountPercent}% off delivery only)</span>
+                          <span className="font-bold shrink-0">− {formatPrice(deliveryDiscountAmount)}</span>
+                        </div>
+                        <div className="flex justify-between gap-2">
+                          <span>Delivery Payable</span>
+                          <span className="font-bold text-wood-900 shrink-0">
+                            {deliveryCharges === 0 ? "Free" : formatPrice(deliveryCharges)}
+                          </span>
+                        </div>
+                      </>
+                    )}
+                    <p className="text-[11px] text-slate-500">
+                      10% off delivery above ₹1,00,000 · 25% off delivery above ₹1,50,000 (delivery charges only, not products).
+                    </p>
+                  </>
+                )}
               </div>
 
               <div className="border-t border-wood-200 pt-6 pb-2 relative z-10">
